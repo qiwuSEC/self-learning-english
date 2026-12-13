@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>职场英语 01 · 真人问答跟读</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#123c3f;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main,.bar{width:min(92%,780px);margin:auto}header{background:#123c3f;color:white;border-top:5px solid #ffc971;padding:22px 0 26px}header a{color:#c6f1e1}a{color:#006f5c;text-underline-offset:4px}h1{margin:14px 0 4px;font-size:clamp(26px,5vw,38px)}h2{margin:3px 0;font-size:23px}p{margin:6px 0}header p{color:#d3e7df}small{color:#397061;font-weight:600}section{background:#fff;border:1px solid #d6e1da;border-radius:18px;margin:18px 0;padding:clamp(15px,4vw,26px);scroll-margin:150px}
+aside{position:sticky;top:0;background:#fffcf6;border-bottom:1px solid #deddd6;padding:10px 0;z-index:1}.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}button,select{border:1px solid #c6dbd1;background:white;color:#164c43;border-radius:10px;font:inherit;font-weight:600;padding:9px 13px;cursor:pointer}button:hover,button:focus-visible{border-color:#136c55}button.main{background:#00654f;color:white}button.active{background:#ffce79;color:#143e40;border-color:#daab57}#msg{font-size:14px;display:block;margin-top:5px}summary{cursor:pointer;color:#00654f;font-weight:600;padding:12px 0 6px}details{border-top:1px solid #e4eae5;margin-top:16px}article{background:#edf6f2;padding:12px 16px;border-radius:12px;margin-top:12px}article strong{font-size:19px}blockquote{margin:7px 0;padding-left:12px;border-left:3px solid #e6ac4d;font:21px/1.5 Georgia,serif;color:#143f50}footer{padding:20px 0 60px;font-size:14px}.hint{font-size:14px;color:#53716b}#track{height:4px;background:#dde7e0;margin:6px 0}#fill{background:#027755;width:0;height:100%}
+@media(max-width:530px){button,select{font-size:14px;padding:9px}aside .row{gap:5px}.actions button{flex:1 1 42%}}
+</style></head>
+<body><header><div class="bar"><a href="index.html">← 课程首页</a>　 /　 WEEK 01
+<h1>听真人怎么说工作</h1><p>先听问题，自己答一句。再听原声，趁留白模仿，最后换成自己的经历。</p></div></header>
+<aside><div class="bar"><div class="row"><select aria-label="播放速度" id="speed"><option value="1">原速 1×</option><option value="0.85">0.85×</option><option value="0.7">0.7×</option></select><select aria-label="跟读间隔" id="gap"><option value="0">等长留白</option><option value="3">留白 3 秒</option><option value="6">留白 6 秒</option></select><button id="stop">■ 停止</button><button id="draw">随机听题</button></div>
+<div id="track"><div id="fill"></div></div><output id="msg" aria-live="polite">共 6 组 · 建议先用原速听第 1、5 题</output></div></aside>
+<main><p class="hint">第 1～3 题练职业介绍，第 4～5 题讲入行，第 6 题补具体动作。大写表示重音，‿ 表示两个词连起来听。所有播放按钮均使用 ELLLO 真人原声，需联网。</p>
+<div id="cards"></div>
+<footer>录音来自 <a href="https://www.elllo.org/about/faq.htm">ELLLO</a>，版权归原作者。片段按原节目时间定位，未剪接或合成人声。不同设备的定位可能略有偏差。若加载失败，请打开每题的原课链接。<p><a href="week1.html#d1">返回五天任务与合成音练习</a></p></footer></main>
+<script>
+const rows=[["Olivia","职业介绍","What do you do for a living?","Well, I’m an actor.","你做什么工作？我是一名演员。",[3.94,5.98,6.34,8.83,7.15,8.83],"I’m‿an‿ACTor","先听两个 do。前面的 do you 很短，后面的 do 更清楚。答句里把 /m/ 带到 an，再把 /n/ 带到 actor。","I’m a security engineer.","https://elllo.org/video/1501/1548-Olivia-Job.html","https://elllo.org/Audio/1ME-1501/1548-Olivia-Job.mp3"],["Hazal","说清职责","What is your job?","My job is to teach English.","你做什么工作？我的工作是教英语。",[9.23,11.15,11.64,15.16,12.92,15.16],"my JOB‿is to TEACH‿English","听 job 结尾的 /b/ 怎么接 is。跟读时让 to 比 teach 短，别在 teach 和 English 之间停顿。","My job is to review access requests.","https://www.elllo.org/video/A2BEG/A2-040-HAZAL-WHAT-IS-YOUR-JOBmp4.htm","https://www.elllo.org/Audio/1ME-A2BEG/A2-040-HAZAL-WHAT-IS-YOUR-JOB.mp3"],["Nerry","同题换人","What is your job?","My job is a personal trainer.","你做什么工作？我是一名私人教练。",[7.83,10.25,10.38,14.72,12.28,14.72],"a PERsonal TRAINer","对比上一题，注意说话人留的停顿。听 a 和后面两个重音的时长差。岗位名称用 I’m a … 来回答更自然。","I’m a security engineer. I work with the IT team.","https://elllo.org/video/A2BEG/A2-028-NERRY-WHAT-IS-YOUR-JOB.htm","https://elllo.org/Audio/1ME-A2BEG/A2-028-NERRY-WHAT-IS-YOUR-JOB.mp3"],["Todd × Lois","第一份工作","What was your first job?","The first job I had was a sales assistant in a shoe shop.","你的第一份工作是什么？我在鞋店做销售助理。",[2.19,4.03,4.44,8.97,4.44,6.28],"the FIRST JOB‿I HAD","不要在 job 后吸气。跟着听 job I，再比较 was a 和 in a，两组小词都很轻。","My first job was in IT support.","https://www.elllo.org/english/0201/246-Lois-FirstJob.htm","https://www.elllo.org/Audio/A0201/246-Lois-FirstJob.mp3"],["Todd × Matt","得到机会","So how did you get your first big break?","It was just by chance, really.","你最初是怎么遇到事业转机的？其实纯属偶然。",[105.02,106.96,107.46,109.46,105.02,106.96],"HOW did‿you GET‿your first BIG BREAK","先循环问句。听 did you 中间接近 /dʒ/ 的音，再听 get your 如何挤在一起。回答把重音放在 chance 上。","A colleague told me about an opening.","https://elllo.org/english/0701/T745-Matt-BigBreak.htm","https://elllo.org/Audio/A0701/745-Matt-Commercial.mp3"],["Mark 访谈","具体做了什么","What exactly did you do?","We used to take the … the TV guides from the printing presses and bundle them up.","你具体做什么？我们把电视节目指南从印刷机上取下来，捆成一捆。",[59.54,61.24,63.08,70.39,68.72,70.39],"BUNdle them‿UP","先听句尾。them 读得短，末尾的 /m/ 连向 up。原话在 the 上有重复，跟读时可以直接带过。","We used to check requests and follow them up.","https://www.elllo.org/english/0451/499-Mark-FirstJob.htm","https://www.elllo.org/Audio/A0451/499-markNZ-job.mp3"]];
+const el=id=>document.getElementById(id);
+const cards=el('cards'),msg=el('msg'),speed=el('speed'),gap=el('gap');
+const labels=['听问题','听示范答案','答案跟读 ×3','重点循环'];
+cards.innerHTML=rows.map(([name,title,q,a,zh,t,focus,tip,mine,url],i)=>`<section id="q${i}"><small>0${i+1}　 /　${name}</small><h2>${title}</h2>
+<p class="hint"><a href="${url}" target="_blank" rel="noopener">ELLLO 原课 ↗</a>　问题 ${t[0].toFixed(1)} 秒 · 回答 ${t[2].toFixed(1)} 秒</p>
+<div class="row actions">${labels.map((label,k)=>`<button class="${k===1?'main':''}" data-i="${i}" data-k="${k}">▶ ${label}</button>`).join('')}</div>
+<details><summary>查看英文原话和中文意思</summary><blockquote lang="en">${q}</blockquote><blockquote lang="en">${a}</blockquote><p>${zh}</p></details>
+<article><small>重点循环 · ${i===4?'提问':'回答'}</small><br><strong lang="en">${focus}</strong><p>${tip}</p></article>
+<details><summary>换成我的安全岗位 · 自己说</summary><blockquote lang="en">${mine}</blockquote><p class="hint">原创替换句，仅供造句。音频中的是上方真人的亲身回答。</p></details></section>`).join('');
+let active=null,serial=0,tick,delay,watch;
+function stop(note='已停止'){
+ serial++;clearInterval(tick);clearTimeout(delay);clearTimeout(watch);
+ if(active){active.pause();active=null}
+ const b=cards.querySelector('.active');if(b)b.classList.remove('active');
+ el('fill').style.width='0';msg.textContent=note;
+}
+function start(b){
+ if(b.classList.contains('active'))return stop();
+ stop();const id=serial,i=+b.dataset.i,k=+b.dataset.k,row=rows[i],t=row[5],p=k===0?0:k===3?4:2;
+ const from=t[p],to=t[p+1],audio=active=new Audio(),name='0'+(i+1)+' · '+labels[k];
+ let count=0; b.classList.add('active');msg.textContent=name+' · 正在连接原站…';
+ function fail(){if(id===serial)stop('加载失败，请重试或打开本题 ELLLO 原课。')}
+ function play(){
+ if(id!==serial)return;
+ count++;audio.playbackRate=+speed.value;audio.currentTime=from;
+ clearTimeout(watch);watch=setTimeout(fail,25000);
+ audio.play().then(()=>{
+ if(id!==serial)return;
+ clearTimeout(watch);msg.textContent=name+(k>1?' · 第 '+count+' 遍':'');
+ tick=setInterval(()=>{
+ if(id!==serial||audio.seeking)return;
+ el('fill').style.width=Math.max(0,Math.min(100,(audio.currentTime-from)/(to-from)*100))+'%';
+ if(audio.currentTime<to&&!audio.ended)return;
+ clearInterval(tick);audio.pause();
+ if(k<2||k===2&&count>=3)return stop(k===0?'轮到你了，先说一句再听示范。':'试着不看文本再说一遍。');
+ const seconds=+gap.value||Math.max(1.6,(to-from)/audio.playbackRate);
+ msg.textContent='轮到你跟读 · '+seconds.toFixed(1)+' 秒后重播';
+ delay=setTimeout(play,seconds*1000);
+ },16);
+ }).catch(fail);
+ }
+ audio.onerror=fail;audio.onloadedmetadata=play;
+ audio.src=row[10];audio.preload='auto';watch=setTimeout(fail,25000);audio.load();
+}
+cards.onclick=e=>{if(e.target.matches('button'))start(e.target)};
+el('stop').onclick=()=>stop();
+speed.onchange=()=>{if(active)active.playbackRate=+speed.value};
+el('draw').onclick=()=>{const card=el('q'+Math.floor(Math.random()*rows.length));card.querySelectorAll('details').forEach(d=>d.open=false);card.scrollIntoView();const b=card.querySelector('button');stop();start(b)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+</script></body></html>
