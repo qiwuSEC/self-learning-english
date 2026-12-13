@@ -1,0 +1,122 @@
+﻿云安全面试 · 9 组原创问答 | 美式合成音
+主题取自 Cloud Security Podcast。回答为虚构示例，练习时请替换成你自己的经历。
+
+【A2 职业起点】  面试版每题留白 8 秒
+Kurt John · 职业起点（逐字稿约 03:00）
+https://www.cloudsecuritypodcast.tv/videos/cloud-security-in-25-billion-dollar-company
+
+1  提问  What do you do for a living?
+你是做什么工作的？
+句式　What do you do for …?
+重点词　living /ˈlɪvɪŋ/ · do /du/
+跟读　前面的 do you 轻轻带过，第二个 do 读足。
+
+2  回答  I work in cloud security.
+我从事云安全工作。
+句式　I work in …
+重点词　cloud /klaʊd/ · security /sɪˈkjʊrəti/
+跟读　把 work 的 /k/ 连到 in，security 重读第二个音节。
+
+3  提问  How did you get your first job?
+你是怎么找到第一份工作的？
+句式　How did you get …?
+重点词　first /fɝst/ · job /dʒɑb/
+跟读　did you 接近 /dɪdʒə/，first 的 t 在 job 前轻收。
+
+4  回答  A friend told me about an opening.
+一位朋友告诉我有个职位空缺。
+句式　… told me about …
+重点词　friend /frɛnd/ · opening /ˈoʊpənɪŋ/
+跟读　about an 连读，t 轻弹一下，opening 开头重读。
+
+5  提问  What did you learn on the job?
+你在工作中学到了什么？
+句式　What did you learn …?
+重点词　learn /lɝn/ · job /dʒɑb/
+跟读　learn 的 n 直接连到 on，突出 learn 和 job。
+
+6  回答  I learned how to explain technical problems.
+我学会了如何解释技术问题。
+句式　I learned how to …
+重点词　explain /ɪkˈspleɪn/ · technical /ˈtɛknɪkəl/
+跟读　how to 中的 to 轻读，technical 重读开头。
+
+【B1 解释云安全】  面试版每题留白 12 秒
+Scott Piper · 如何定义云安全（章节 06:38）
+https://www.cloudsecuritypodcast.tv/videos/cloud-security-roadmap
+
+7  提问  How would you describe cloud security to someone outside your field?
+你会怎么向外行解释云安全？
+句式　How would you describe … to …?
+重点词　describe /dɪˈskraɪb/ · field /fild/
+跟读　would you 合读成 /wʊdʒə/，把 describe 和 field 读清楚。
+
+8  回答  It's about keeping our data safe when we use cloud services.
+就是在使用云服务时保护好数据。
+句式　It's about doing … when …
+重点词　data /ˈdeɪtə/ · services /ˈsɝvɪsɪz/
+跟读　data 的 t 轻弹，services 的结尾单独读一个 /ɪz/。
+
+9  提问  How do you decide what to work on first?
+你们怎么决定先做什么？
+句式　How do you decide what to …?
+重点词　decide /dɪˈsaɪd/ · first /fɝst/
+跟读　what to 交界处的两个 t 只释放一次，work on 连读。
+
+10  回答  We start with the services our customers rely on most.
+我们先看客户最依赖的服务。
+句式　We start with …
+重点词　customers /ˈkʌstəmɚz/ · rely /rɪˈlaɪ/
+跟读　services 后不必停，rely on 自然滑过去，句末突出 most。
+
+11  提问  Who do you talk to when you need more information?
+需要更多信息时你会找谁？
+句式　Who do you talk to when …?
+重点词　talk /tɔk/ · information /ˌɪnfɚˈmeɪʃən/
+跟读　Who 读足，do you 轻读，information 重读 /meɪ/。
+
+12  回答  I usually reach out to the team that built the service.
+我一般会联系开发这项服务的团队。
+句式　I usually reach out to …
+重点词　reach /ritʃ/ · built /bɪlt/
+跟读　reach out 连读，that 轻读，built 的 t 在 the 前轻收。
+
+【B2 威胁建模】  面试版每题留白 18 秒
+Tyson Garrett · 云端威胁建模（章节 04:27）
+https://www.cloudsecuritypodcast.tv/videos/understanding-threat-modeling-in-cloud
+
+13  提问  When you introduce threat modeling to a new team, what question do you usually start with?
+给新团队介绍威胁建模时，你通常先问什么问题？
+句式　When you introduce … to …, what …?
+重点词　threat /θrɛt/ · modeling /ˈmɑdəlɪŋ/
+跟读　threat 开头舌尖轻触上齿，随即转到 /r/，中间不插元音。
+
+14  回答  Before we discuss what could go wrong, I ask the team to explain what the system is supposed to do.
+在讨论可能出什么问题之前，我先请团队解释系统原本应该做什么。
+句式　Before we discuss …, I ask … to …
+重点词　system /ˈsɪstəm/ · supposed /səˈpoʊzd/
+跟读　wrong 后稍停，supposed to 在口语里常接近 /səˈpoʊstə/。
+
+15  提问  How do you handle a situation where two teams disagree about how serious a risk is?
+如果两个团队对风险的严重性有分歧，你会怎么处理？
+句式　How do you handle a situation where …?
+重点词　disagree /ˌdɪsəˈɡri/ · serious /ˈsɪriəs/
+跟读　situation 接 where 时语气保持延续，重读 disagree 和 serious。
+
+16  回答  I'd ask each team to describe the impact on customers and explain which assumptions led to that conclusion.
+我会请双方说明对客户的影响，并解释他们的结论基于哪些假设。
+句式　I'd ask … to … and explain …
+重点词　impact /ˈɪmpækt/ · assumptions /əˈsʌmpʃənz/
+跟读　I'd ask 连读，and 轻读成 /ən/，突出 impact 和 assumptions。
+
+17  提问  If the team has already followed the guidelines, why would you still want to review the design?
+如果团队已经遵循了指南，你为什么还想复查设计？
+句式　If … has already …, why would …?
+重点词　guidelines /ˈɡaɪdlaɪnz/ · review /rɪˈvju/
+跟读　对比 already 和 still，would you 连读，want to 可缩成 wanna。
+
+18  回答  The guidelines give us a starting point, but they don't tell us whether our assumptions still hold.
+指南给了我们一个起点，但无法告诉我们原来的假设是否仍然成立。
+句式　… give us …, but they don't tell us whether …
+重点词　whether /ˈwɛðɚ/ · hold /hoʊld/
+跟读　give us 和 tell us 分别连读，but 后把 don't 和 still 读得更突出。
