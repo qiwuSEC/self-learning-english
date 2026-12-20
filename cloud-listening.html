@@ -1,11 +1,22 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="播客听辨"><meta name="theme-color" content="#103f3a">
+<link rel="apple-touch-icon" href="cloud-ear.png"><link rel="manifest" href="cloud-listening.webmanifest">
 <title>云安全播客 · 连读弱读听辨室</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#193a36;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}button,select,input{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #d9e2db;border-radius:10px;padding:8px 14px}button:hover,select:hover{border-color:#147965;background:#e5f4ec}button:focus-visible{outline:3px solid #ffb351}button:disabled{opacity:.4;cursor:default}main{max-width:1140px;margin:auto;padding:27px 26px}header,nav,.row,.tools,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{margin-bottom:20px}small,label,summary,.muted{color:#56726b;font-size:13px}header small{letter-spacing:2px;font-weight:700}h1{font-size:28px;margin:3px 0}h2{font:700 38px/1.2 Georgia;margin:10px 0}h3{font-size:15px;margin:0 0 8px}p{margin:6px 0}progress{accent-color:#107461;height:9px;width:140px;display:block}nav{margin:16px 0;gap:7px}nav button{font-size:14px;padding:6px 15px}nav input{margin-left:auto;width:210px;cursor:text;padding:6px 12px}button.on,.play{background:#146959;color:white;border-color:#146959}.play:hover,button.on:hover{background:#105349}section{display:grid;grid-template-columns:264px 1fr;gap:20px}aside,article{background:white;border:1px solid #dbe3db;border-radius:18px;overflow:hidden}aside{position:relative;padding:9px;max-height:774px;overflow:auto}aside button{display:flex;width:100%;align-items:center;gap:12px;text-align:left;border:0;padding:10px;font-weight:600;font-size:16px}aside span{font:12px monospace;color:#66837b}aside b{margin-left:auto;color:#158268}aside .sel{background:#dff1e7;color:#075a49}article{min-width:0}.top{background:#103f3a;color:#fff;padding:22px 26px;position:relative}.top small{color:#a9d8c9}.top button{background:#24534f;color:white;border:1px solid #537975}.top .play{background:#caf284;border-color:#caf284;color:#173f35;font-weight:bold}.top button:hover{border-color:white}.top .row{margin:14px 0 8px}.top p{color:#cae4dc;font-size:14px}.en{font:600 19px/1.4 Georgia,serif;margin-top:12px}.body{padding:20px 26px}.ipa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.ipa div{background:#f5f6f2;padding:12px;border-radius:11px}.ipa div:last-child{background:#fff1d9}.ipa strong{display:block;font:24px/1.5 "Segoe UI","Arial",sans-serif;overflow-wrap:anywhere}.tip{padding:10px 14px;border-left:3px solid #eab350;margin:14px 0;background:#fffbf2}.tools{border-top:1px solid #e1e8e3;padding-top:14px;margin-top:15px}.tools button,.tools select{padding:5px 10px;font-size:14px}.tools small{margin-left:auto}footer{margin-top:14px}details{margin:18px 0 0;font-size:14px;color:#4a6962}summary{cursor:pointer}button.sounding{box-shadow:0 0 0 3px #f6b74f}.blind .answer{display:none}.blind #reveal{display:block}#reveal{display:none;background:#fff;color:#154c42}#line{height:3px;background:#ffffff25;margin-top:15px}#fill{height:100%;background:#caf284;width:0}#empty{padding:18px}#jump{display:none}
 @media(max-width:800px){main{padding:15px}section{display:block}aside{display:none}#jump{display:block;width:100%;margin-bottom:12px}nav input{width:100%}h1{font-size:22px}.top,.body{padding:16px}.ipa{grid-template-columns:1fr}.ipa div{display:flex;align-items:center;justify-content:space-between;padding:7px 10px}.ipa strong{font-size:21px}.tools small{width:100%}h2{font-size:31px}button{padding:8px 11px}.row{gap:7px}footer{gap:5px}}
 </style>
 <main><header><div><small>CLOUD SECURITY PODCAST　 /　听辨练习 01</small><h1>听懂连在一起的英语</h1><div class="muted">前十分钟 00:00 – 10:00　·　原声选段与美式示范</div></div><div><label id="count"></label><progress id="meter" max="89"></progress></div></header>
+<details id="offlinePanel" style="background:white;border:1px solid #dbe3db;border-radius:14px;padding:12px 16px;margin-top:6px">
+<summary style="font-size:15px;color:#146959;font-weight:600">离线使用与导出　<small id="cacheInfo" role="status">正在检查</small></summary>
+<p><b>保留点读和盲听</b>　iPhone 用 Safari 打开，点“共享”→“添加到主屏幕”，如有“作为网页 App 打开”请开启。首次从主屏幕联网打开，等上方显示“离线就绪”后再断网。</p>
+<p class="muted">清除网站数据或系统回收缓存后需重新联网。主屏幕与 Safari 的进度可能分开保存。</p>
+<div class="row"><button id="renew">重新下载离线版</button><button id="filecopy">保存完整 HTML</button></div>
+<hr style="border:0;border-top:1px solid #dbe3db;margin:15px 0">
+<b>导出连续音频</b><p class="muted">先在下方按分钟或分类筛选。每组按原声短片、美式短语、原声上下文、美式例句的顺序播放，使用原速。生成后点“下载 WAV”，或在 iPhone 上点“共享到文件”并选择“存储到文件”。</p>
+<div class="row"><button id="makeTrack" class="on">生成音频</button><button id="saveTrack" hidden>下载 WAV</button><button id="shareTrack" hidden>共享到文件</button><small id="exportInfo" role="status"></small></div>
+</details>
 <nav id="filters"></nav><div class="row" style="margin-bottom:14px"><select id="minute" aria-label="选择分钟"></select><small id="matches"></small><button id="reset" style="margin-left:auto;font-size:13px">清空筛选</button></div><select id="jump" aria-label="选择片段"></select>
 <section><aside id="list"></aside><article id="card"></article></section>
 <details><summary>音标怎么看？录音从哪里来？</summary><p>原始音标 / / 按单词强读或缩写展开形式列出。实际发音 [ ] 对应本页美式示范的常见读法，属于教学近似标注。听感栏省去重音等细节，用 d 提醒你听辨闪音 [ɾ]，用 r 提示卷舌音，方便记忆。‿ 表示两边紧接，ə 是短而轻的元音。</p><p>播客原声保留主持人和嘉宾本人的口音、停顿和口语语法。时间标记指原声短片起点，选取前十分钟中具有代表性的读法，部分片段保留相邻的音，省略号表示截取了句子的一部分。美式短语和例句由 Kokoro 合成。hafta 等拼法只用于辅助听辨。</p><p>原文件　The State of Cloud Security Why AI Agents Break Deterministic Defense  Palo Alto Networks - Cloud Security Podcast.mp3</p><p>所有音频已内嵌。掌握记录保存在当前浏览器，若浏览器限制本地存储，记录仅在本次打开时有效。</p></details>
@@ -36,6 +47,7 @@ function play(k){
 function render(){
  stop();
  ids=D.map((a,i)=>i).filter(i=>(filter==='全部'||(filter==='未掌握'?!done.has(i):D[i][2].includes(filter)))&&(!$('minute').value||parseInt(D[i][6])===+$('minute').value)&&D[i].slice(0,12).join(' ').toLowerCase().includes(query));
+ exportState();
  $('matches').textContent='当前 '+ids.length+' 组 · 已掌握 '+ids.filter(i=>done.has(i)).length;
  $('meter').max=D.length;
  if(!ids.includes(idx))idx=ids[0]??0;
@@ -72,5 +84,86 @@ document.onclick=e=>{
  case 'prev':case 'next':idx=ids[ids.indexOf(idx)+(b.id==='prev'?-1:1)];render();return play(0);
  default:return
  }render()
-};render()
+};
+const fileMode=location.protocol==='file:', basePage=new URL('cloud-listening.html',location.href).href;
+const cacheName='cloud-listening-01-v1';
+let track=null,busy=false;
+function exportState(){
+ track=null;$('saveTrack').hidden=$('shareTrack').hidden=true;$('exportInfo').textContent='';
+ $('makeTrack').textContent='生成音频 · '+ids.length+' 组';$('makeTrack').disabled=busy||!ids.length
+}
+async function installLesson(refresh=false){
+ const status=$('cacheInfo');
+ $('renew').disabled=true;
+ if(fileMode){status.textContent='本地文件 · 已含音频';$('renew').hidden=true;return}
+ try{
+  if(!('serviceWorker' in navigator))throw Error();
+  status.textContent='准备离线内容…';
+  const reg=await navigator.serviceWorker.register('./cloud-listening-sw.js',{scope:'./cloud-listening.html'});
+  await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,45000))]);
+  const cache=await caches.open(cacheName);
+  if(refresh||!await cache.match(basePage)){
+   const res=await fetch(basePage+'?download='+Date.now(),{cache:'no-store'});
+   if(!res.ok||!(await res.clone().text()).includes('const D=[['))throw Error();
+   await cache.put(basePage,res);
+  }
+  if(!navigator.serviceWorker.controller)await new Promise(resolve=>{navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true});setTimeout(resolve,2000)});
+  if(!navigator.serviceWorker.controller||!await cache.match(basePage))throw Error();
+  status.textContent='✓ 离线就绪 · '+D.length+' 组';
+  if(refresh)location.reload()
+ }catch{status.textContent=refresh?'更新失败，请联网重试':'离线未确认，请联网重试'}
+ finally{$('renew').disabled=false}
+}
+$('renew').onclick=()=>installLesson(true);
+function saveFile(f){
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),120000)
+}
+$('filecopy').onclick=async()=>{
+ try{
+ const r=await caches.match(basePage,{cacheName})||await fetch(basePage);
+ if(!r.ok)throw Error();
+ saveFile(new File([await r.blob()],'cloud-listening.html',{type:'text/html'}))
+ }catch{$('exportInfo').textContent='保存失败，请联网后重试'}
+};
+if(fileMode)$('filecopy').hidden=true;
+$('saveTrack').onclick=()=>{if(track)saveFile(track)};
+$('shareTrack').onclick=async()=>{
+ if(!track)return;
+ const files=[track];
+ if(navigator.canShare?.({files})){
+  try{await navigator.share({files});return}catch(e){if(e.name==='AbortError')return}
+ }
+ saveFile(files[0])
+};
+$('makeTrack').onclick=async()=>{
+ if(busy||!ids.length)return;
+ stop();busy=true;exportState();
+ const group=ids.slice(),out=$('exportInfo'),sr=24000;
+ try{
+ const decoder=new OfflineAudioContext(1,1,sr),parts=[],gap=new Int16Array(sr*.45);
+ let bytes=0;
+ for(let n=0;n<group.length;n++){
+  out.textContent='正在合并 '+(n+1)+' / '+group.length;
+  for(const k of [0,2,1,3]){
+   const src=D[group[n]][12][k];
+   const buf=Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0));
+   const data=(await decoder.decodeAudioData(buf.buffer)).getChannelData(0);
+   const pcm=new Int16Array(data.length);
+   for(let i=0;i<data.length;i++)pcm[i]=Math.max(-1,Math.min(1,data[i]))*32767;
+   parts.push(pcm,gap);bytes+=pcm.byteLength+gap.byteLength
+  }
+ }
+ if(group.join()!==ids.join()){out.textContent='筛选已变，请重新生成';return}
+ const head=new DataView(new ArrayBuffer(44));
+ function tag(pos,s){for(let i=0;i<s.length;i++)head.setUint8(pos+i,s.charCodeAt(i))}
+ tag(0,'RIFF');tag(8,'WAVEfmt ');tag(36,'data');
+ for(const [i,v] of [[4,bytes+36],[16,16],[24,sr],[28,sr*2],[40,bytes]])head.setUint32(i,v,true);
+ for(const [i,v] of [[20,1],[22,1],[32,2],[34,16]])head.setUint16(i,v,true);
+ track=new File([head,...parts],'播客跟听-'+D[group[0]][6].slice(0,5).replace(':','分')+'秒-'+group.length+'组.wav',{type:'audio/wav'});
+ $('saveTrack').hidden=false;$('shareTrack').hidden=!navigator.canShare?.({files:[track]});out.textContent=(bytes/1048576).toFixed(1)+' MB · '+Math.round(bytes/sr/2)+' 秒'
+ }catch{out.textContent='生成失败，请缩小筛选范围后重试'}
+ finally{busy=false;$('makeTrack').disabled=!ids.length}
+};
+render();installLesson();
 </script></html>

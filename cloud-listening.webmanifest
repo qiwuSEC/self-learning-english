@@ -1,0 +1,10 @@
+{
+  "name":"云安全播客听辨练习",
+  "short_name":"播客听辨",
+  "start_url":"./cloud-listening.html",
+  "scope":"./cloud-listening.html",
+  "display":"standalone",
+  "theme_color":"#103f3a",
+  "background_color":"#f4f5ef",
+  "icons":[{"src":"cloud-ear.png","sizes":"512x512","type":"image/png"}]
+}
