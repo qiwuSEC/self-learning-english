@@ -1,4 +1,4 @@
-const name='cloud-listening-01-v1';
+const name='cloud-listening-02-v2';
 const page=new URL('cloud-listening.html',self.location).href;
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
